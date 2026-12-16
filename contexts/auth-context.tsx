@@ -21,6 +21,7 @@ interface AuthContextType {
   updateProfile: (updates: Partial<Profile>) => Promise<{ error: Error | null }>
   saveTestResult: (scores: Record<RIASECType, number>, answers: number[]) => Promise<{ error: Error | null }>
   refreshBadges: () => Promise<void>
+  toggleBadgeVisibility: (userBadgeId: string, isPublic: boolean) => Promise<{ error: Error | null }>
 }
 
 interface SignUpMetadata {
@@ -300,6 +301,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setBadges(await fetchBadges(user.id))
   }, [user, fetchBadges])
 
+  const toggleBadgeVisibility = useCallback(async (userBadgeId: string, isPublic: boolean) => {
+    if (!user) return { error: new Error('Usuário não autenticado') }
+
+    // Atualização otimista com rollback caso o banco recuse.
+    setBadges((prev) =>
+      prev.map((b) => (b.id === userBadgeId ? { ...b, is_public: isPublic } : b))
+    )
+
+    const { error } = await supabase
+      .from('user_badges')
+      .update({ is_public: isPublic })
+      .eq('id', userBadgeId)
+      .eq('user_id', user.id)
+
+    if (error) {
+      setBadges((prev) =>
+        prev.map((b) => (b.id === userBadgeId ? { ...b, is_public: !isPublic } : b))
+      )
+      return { error: new Error(error.message) }
+    }
+
+    return { error: null }
+  }, [user, supabase])
+
   return (
     <AuthContext.Provider
       value={{
@@ -316,7 +341,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         refreshProfile,
         updateProfile,
         saveTestResult,
-        refreshBadges
+        refreshBadges,
+        toggleBadgeVisibility
       }}
     >
       {children}

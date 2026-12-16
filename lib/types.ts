@@ -162,6 +162,7 @@ export interface UserBadge {
   id: string
   user_id: string
   badge_id: string
+  is_public: boolean
   earned_at: string
   // Joined fields
   badges?: Badge

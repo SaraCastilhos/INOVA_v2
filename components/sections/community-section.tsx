@@ -2247,22 +2247,37 @@ type DepoimentoDoPerfil = Pick<
 >
 
 // Perfil público: dados profissionais declarados + os depoimentos da pessoa.
+type BadgePublica = {
+  id: string
+  badges: { name: string; icon: string; description: string } | null
+}
+
 // Só mostra colunas públicas (migração 017) — nunca e-mail ou nascimento.
 function PublicProfileModal({ profile, onClose }: { profile: PublicProfile; onClose: () => void }) {
   const supabase = createClient()
   const [depoimentos, setDepoimentos] = useState<DepoimentoDoPerfil[] | null>(null)
+  const [badgesPublicas, setBadgesPublicas] = useState<BadgePublica[]>([])
 
   useEffect(() => {
     let cancelado = false
-    supabase
-      .from('experiences')
-      .select('id, profession, profession_status, content, likes_count, comments_count, created_at')
-      .eq('user_id', profile.id)
-      .eq('status', 'approved')
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        if (!cancelado) setDepoimentos((data as DepoimentoDoPerfil[]) ?? [])
-      })
+    Promise.all([
+      supabase
+        .from('experiences')
+        .select('id, profession, profession_status, content, likes_count, comments_count, created_at')
+        .eq('user_id', profile.id)
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false }),
+      supabase
+        .from('user_badges')
+        .select('id, badges(name, icon, description)')
+        .eq('user_id', profile.id)
+        .eq('is_public', true)
+        .order('earned_at', { ascending: true }),
+    ]).then(([expRes, badgeRes]) => {
+      if (cancelado) return
+      setDepoimentos((expRes.data as DepoimentoDoPerfil[]) ?? [])
+      setBadgesPublicas((badgeRes.data as unknown as BadgePublica[]) ?? [])
+    })
     return () => {
       cancelado = true
     }
@@ -2354,6 +2369,27 @@ function PublicProfileModal({ profile, onClose }: { profile: PublicProfile; onCl
                 Membro desde{' '}
                 {new Date(profile.created_at).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
               </span>
+            </div>
+          )}
+
+          {badgesPublicas.length > 0 && (
+            <div className="pt-4 border-t border-border space-y-2.5">
+              <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-accent" />
+                Conquistas compartilhadas
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {badgesPublicas.map((b) => (
+                  <div
+                    key={b.id}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-muted/60 border border-border text-xs"
+                    title={b.badges?.description}
+                  >
+                    <span>{b.badges?.icon ?? '🏆'}</span>
+                    <span className="font-medium text-foreground">{b.badges?.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

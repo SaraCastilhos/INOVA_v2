@@ -50,6 +50,8 @@ import {
   BookOpen,
   ShieldCheck,
   ChevronRight,
+  Eye,
+  EyeOff,
   X
 } from 'lucide-react'
 import Link from 'next/link'
@@ -60,8 +62,20 @@ interface ProfileSectionProps {
 }
 
 export function ProfileSection({ onNavigate }: ProfileSectionProps) {
-  const { profile, testResults, badges, signOut } = useAuth()
+  const { profile, testResults, badges, signOut, toggleBadgeVisibility } = useAuth()
   const [showEditModal, setShowEditModal] = useState(false)
+  const [togglingBadgeId, setTogglingBadgeId] = useState<string | null>(null)
+
+  const handleToggleBadge = async (userBadgeId: string, nextPublic: boolean) => {
+    setTogglingBadgeId(userBadgeId)
+    const { error } = await toggleBadgeVisibility(userBadgeId, nextPublic)
+    setTogglingBadgeId(null)
+    if (error) {
+      toast.error('Não foi possível atualizar a visibilidade da conquista.')
+    } else {
+      toast.success(nextPublic ? 'Conquista visível no seu perfil público.' : 'Conquista mantida privada.')
+    }
+  }
 
   if (!profile) return null
 
@@ -298,21 +312,51 @@ export function ProfileSection({ onNavigate }: ProfileSectionProps) {
               <Award className="h-5 w-5 text-accent" />
               Conquistas
             </CardTitle>
+            <CardDescription>
+              Suas conquistas são privadas por padrão. Escolha quais quer mostrar no seu perfil público.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-3">
-              {badges.map((userBadge) => (
-                <div
-                  key={userBadge.id}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-muted/50"
-                >
-                  <span className="text-2xl">{userBadge.badges?.icon ?? '🏆'}</span>
-                  <div>
-                    <p className="text-sm font-medium text-foreground">{userBadge.badges?.name}</p>
-                    <p className="text-xs text-muted-foreground">{userBadge.badges?.description}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {badges.map((userBadge) => {
+                const publica = Boolean(userBadge.is_public)
+                const carregando = togglingBadgeId === userBadge.id
+                return (
+                  <div
+                    key={userBadge.id}
+                    className="flex items-start justify-between gap-3 p-3 rounded-xl border border-border bg-muted/40"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="text-2xl shrink-0">{userBadge.badges?.icon ?? '🏆'}</span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground">{userBadge.badges?.name}</p>
+                        <p className="text-xs text-muted-foreground">{userBadge.badges?.description}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={carregando}
+                      aria-pressed={publica}
+                      onClick={() => handleToggleBadge(userBadge.id, !publica)}
+                      className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                        publica
+                          ? 'bg-secondary/10 border-secondary/30 text-secondary hover:bg-secondary/20'
+                          : 'bg-background border-border text-muted-foreground hover:text-foreground'
+                      }`}
+                      title={publica ? 'Visível no perfil público (clique para ocultar)' : 'Privada (clique para mostrar no perfil público)'}
+                    >
+                      {carregando ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : publica ? (
+                        <Eye className="h-3.5 w-3.5" />
+                      ) : (
+                        <EyeOff className="h-3.5 w-3.5" />
+                      )}
+                      <span>{publica ? 'Pública' : 'Privada'}</span>
+                    </button>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </CardContent>
         </Card>
