@@ -36,16 +36,20 @@ export function HomeSection({ onNavigate }: HomeSectionProps) {
   return (
     <div className="space-y-6 section-enter">
       {/* Welcome Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary p-6 text-white">
-        <div className="relative z-10">
-          <p className="text-sm opacity-90 mb-1">{visitante ? 'Olá!' : `Olá, ${profile?.display_name}!`}</p>
-          <h1 className="text-2xl font-bold mb-2">Bem-vindo ao INOVA</h1>
-          <p className="text-sm opacity-90 max-w-md">
-            Sua jornada de autoconhecimento profissional começa aqui. Descubra suas aptidões e explore carreiras alinhadas ao seu perfil.
-          </p>
-        </div>
-        <div className="absolute -right-4 -bottom-4 opacity-20">
+      <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-primary to-secondary p-6 sm:p-7 text-white shadow-md shadow-primary/15">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-4 -bottom-4 opacity-15">
           <Sparkles className="h-32 w-32" />
+        </div>
+        <div className="relative z-10">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide uppercase mb-2">
+            Vale do Paranhana · RS
+          </span>
+          <p className="text-sm text-white/90 mb-0.5">{visitante ? 'Olá!' : `Olá, ${profile?.display_name}!`}</p>
+          <h1 className="text-2xl font-bold tracking-tight mb-1.5">Bem-vindo ao INOVA</h1>
+          <p className="text-sm text-white/90 max-w-md leading-relaxed">
+            Explore seus interesses, compare profissões com dados reais e descubra onde estudar na região.
+          </p>
         </div>
       </div>
 

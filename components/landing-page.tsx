@@ -193,11 +193,145 @@ function HexagonoHolland() {
   )
 }
 
+// Ilustração vetorial leve do Hero: bússola/constelação RIASEC com nós coloridos
+// e etiquetas flutuantes que conectam interesses a profissões e cursos da região.
+function IlustracaoCaminhos() {
+  const cx = 210
+  const cy = 190
+  const raio = 120
+  const pontos = TIPOS.map((tipo, i) => {
+    const ang = ((-90 + i * 60) * Math.PI) / 180
+    return {
+      tipo,
+      nome: RIASEC_INFO[tipo].nome,
+      cor: RIASEC_INFO[tipo].cor,
+      x: Math.round((cx + raio * Math.cos(ang)) * 100) / 100,
+      y: Math.round((cy + raio * Math.sin(ang)) * 100) / 100,
+    }
+  })
+
+  return (
+    <div className="relative w-full max-w-[430px] mx-auto select-none" aria-hidden="true">
+      {/* Brilho orgânico suave atrás da ilustração */}
+      <div className="absolute inset-6 rounded-full bg-linear-to-tr from-primary/10 via-secondary/10 to-transparent blur-2xl" />
+
+      <svg viewBox="0 0 420 380" className="relative w-full h-auto overflow-visible">
+        <defs>
+          <linearGradient id="inova-orbit" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="var(--secondary)" stopOpacity="0.3" />
+          </linearGradient>
+        </defs>
+
+        {/* Órbitas concêntricas */}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={150}
+          fill="none"
+          stroke="url(#inova-orbit)"
+          strokeWidth="1.5"
+          strokeDasharray="6 8"
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={raio}
+          fill="white"
+          fillOpacity="0.65"
+          stroke="var(--border)"
+          strokeWidth="1.5"
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={72}
+          fill="none"
+          stroke="var(--border)"
+          strokeWidth="1"
+          strokeDasharray="3 5"
+        />
+
+        {/* Conexões do centro para os 6 tipos */}
+        {pontos.map((p) => (
+          <line
+            key={`line-${p.tipo}`}
+            x1={cx}
+            y1={cy}
+            x2={p.x}
+            y2={p.y}
+            stroke={p.cor}
+            strokeOpacity="0.35"
+            strokeWidth="2"
+          />
+        ))}
+
+        {/* Centro: bússola/estrela INOVA */}
+        <circle cx={cx} cy={cy} r="36" fill="white" stroke="var(--border)" strokeWidth="1.5" />
+        <circle cx={cx} cy={cy} r="28" fill="var(--primary)" fillOpacity="0.08" />
+        <text
+          x={cx}
+          y={cy - 3}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="var(--primary)"
+          fontSize="13"
+          fontWeight="800"
+          letterSpacing="0.04em"
+        >
+          INOVA
+        </text>
+        <text
+          x={cx}
+          y={cy + 13}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="var(--muted-foreground)"
+          fontSize="9"
+          fontWeight="600"
+        >
+          RIASEC
+        </text>
+
+        {/* Nós dos 6 interesses */}
+        {pontos.map((p) => (
+          <g key={p.tipo}>
+            <circle cx={p.x} cy={p.y} r="26" fill={p.cor} fillOpacity="0.14" />
+            <circle cx={p.x} cy={p.y} r="19" fill={p.cor} stroke="white" strokeWidth="2.5" />
+            <text
+              x={p.x}
+              y={p.y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#fff"
+              fontSize="14"
+              fontWeight="800"
+            >
+              {p.tipo}
+            </text>
+          </g>
+        ))}
+      </svg>
+
+      {/* Badges ilustrativas flutuantes */}
+      <div className="hero-float absolute -top-1 right-2 sm:right-4 rounded-2xl bg-white/95 backdrop-blur-sm px-3.5 py-2 shadow-lg shadow-primary/10 border border-border/60 flex items-center gap-2">
+        <span className="w-2.5 h-2.5 rounded-full bg-secondary" />
+        <span className="text-xs font-semibold text-foreground">80 profissões · CBO</span>
+      </div>
+
+      <div className="hero-float-slow absolute bottom-3 left-0 sm:left-2 rounded-2xl bg-white/95 backdrop-blur-sm px-3.5 py-2 shadow-lg shadow-primary/10 border border-border/60 flex items-center gap-2">
+        <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+        <span className="text-xs font-semibold text-foreground">Cursos no Vale do Paranhana</span>
+      </div>
+    </div>
+  )
+}
+
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/75 backdrop-blur-md border-b border-border/60">
+      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Image
             src="/images/logo-inova.png"
@@ -205,18 +339,18 @@ export function LandingPage() {
             width={376}
             height={216}
             preload
-            className="h-10 w-auto"
+            className="h-9 w-auto"
           />
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-2">
             <Link
               href="/auth/login"
-              className="px-3 sm:px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+              className="px-3 sm:px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Entrar
             </Link>
             <Link
               href="/auth/cadastro"
-              className="px-3 sm:px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors"
+              className="px-4 py-2 text-sm font-semibold bg-primary text-primary-foreground rounded-full hover:bg-primary/90 shadow-xs transition-all"
             >
               Criar conta
             </Link>
@@ -225,26 +359,10 @@ export function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden px-4 pt-12 pb-16 md:pt-20 md:pb-24">
-        {/* Fundo decorativo */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-32 left-1/2 -translate-x-[110%] w-[520px] h-[520px] rounded-full bg-primary/15 blur-3xl" />
-          <div className="absolute -top-10 left-1/2 translate-x-[10%] w-[460px] h-[460px] rounded-full bg-secondary/15 blur-3xl" />
-          <div className="absolute top-64 left-1/2 -translate-x-1/2 w-[360px] h-[360px] rounded-full bg-accent/10 blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-[0.35]"
-            style={{
-              backgroundImage: 'radial-gradient(var(--border) 1px, transparent 1px)',
-              backgroundSize: '22px 22px',
-              maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
-            }}
-          />
-        </div>
-
-        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10 lg:gap-12 items-center section-enter">
+      <section className="relative overflow-hidden px-4 py-12 md:py-20 bg-linear-to-b from-white to-background">
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-8 items-center section-enter">
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs sm:text-sm font-semibold mb-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 text-secondary text-xs sm:text-sm font-semibold mb-5">
               <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Vale do Paranhana/RS · Gratuito e sem cadastro
             </span>
@@ -254,123 +372,33 @@ export function LandingPage() {
                 INOVA
               </span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 text-pretty">
-              Descubra seu perfil RIASEC, compare profissões com dados reais do mercado e veja quais instituições da região oferecem os cursos — tudo sem precisar criar conta.
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 text-pretty leading-relaxed">
+              Faça o teste de interesses, compare profissões com dados reais do mercado e descubra cursos presenciais na região — sem precisar criar conta.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3">
               <Link
                 href="/?section=teste"
-                className="group w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-semibold rounded-full shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2"
+                className="group w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-semibold rounded-full shadow-md shadow-primary/20 hover:bg-primary/90 hover:shadow-lg motion-safe:hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
               >
                 Explorar meus interesses
                 <ArrowRight className="w-5 h-5 motion-safe:group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
                 href="/?section=carreiras&tab=universidades"
-                className="w-full sm:w-auto px-7 py-3.5 bg-card/90 border border-border text-foreground font-semibold rounded-full hover:bg-card hover:border-secondary/40 hover:text-secondary transition-colors flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 bg-white border border-border/80 text-foreground font-semibold rounded-full hover:border-secondary/60 hover:text-secondary shadow-xs motion-safe:hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
               >
                 <Building2 className="w-4 h-4 text-secondary" aria-hidden="true" />
                 Encontrar cursos na região
               </Link>
             </div>
-
-            <div className="mt-8 flex items-center justify-center lg:justify-start gap-3">
-              <div className="flex -space-x-2" aria-hidden="true">
-                {TIPOS.map((tipo) => (
-                  <span
-                    key={tipo}
-                    className="w-8 h-8 rounded-full ring-2 ring-background flex items-center justify-center text-white text-xs font-bold"
-                    style={{ backgroundColor: RIASEC_INFO[tipo].cor }}
-                  >
-                    {tipo}
-                  </span>
-                ))}
-              </div>
-              <p className="text-sm text-muted-foreground text-left max-w-[14rem] sm:max-w-none">
-                80 profissões com CBO, salários e cursos presenciais da região
-              </p>
-            </div>
           </div>
 
-          {/* Prévia do produto em uso */}
-          <div className="relative max-w-md mx-auto w-full lg:max-w-none">
-            <div className="rounded-3xl bg-card border border-border shadow-xl shadow-primary/10 p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Exemplo de resultado
-                  </span>
-                </div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
-                  Código IAS
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="flex items-baseline gap-1.5 shrink-0">
-                  {(['I', 'A', 'S'] as RIASECType[]).map((t, i) => (
-                    <span
-                      key={t}
-                      className={`${i === 0 ? 'text-4xl' : i === 1 ? 'text-3xl' : 'text-2xl'} font-extrabold leading-none`}
-                      style={{ color: RIASEC_INFO[t].corForte }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-foreground truncate">
-                    Investigativo · Artístico · Social
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Pesquisar e resolver problemas, criar e ajudar pessoas
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-muted/60 border border-border p-4 space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-xs font-medium text-secondary">Profissão compatível</p>
-                    <p className="font-semibold text-foreground text-sm">
-                      Analista de desenvolvimento de sistemas
-                    </p>
-                  </div>
-                  <span
-                    className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold text-white"
-                    style={{ backgroundColor: RIASEC_INFO.I.cor }}
-                  >
-                    IC
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="px-2 py-0.5 rounded-md bg-background border border-border text-foreground">
-                    FACCAT · Taquara
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-background border border-border text-foreground">
-                    CIMOL · Técnico
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-green-500/10 text-green-700 dark:text-green-400 font-medium">
-                    IFRS · Gratuito
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
-                <span>Use sem conta · Salve depois se quiser</span>
-                <Link href="/?section=carreiras" className="font-semibold text-primary hover:underline inline-flex items-center gap-1">
-                  Abrir guia
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
+          <IlustracaoCaminhos />
         </div>
       </section>
 
       {/* Como funciona */}
-      <section className="px-4 py-20 bg-card border-y border-border">
+      <section className="px-4 py-14 md:py-18 bg-muted/35">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Rotulo>Como funciona</Rotulo>
@@ -402,7 +430,7 @@ export function LandingPage() {
       </section>
 
       {/* Tipos RIASEC */}
-      <section className="px-4 py-20">
+      <section className="px-4 py-14 md:py-18 bg-white">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-center">
           <div>
             <div className="text-center lg:text-left mb-8">
@@ -449,7 +477,7 @@ export function LandingPage() {
       </section>
 
       {/* Profissões em destaque */}
-      <section className="px-4 py-20 bg-linear-to-b from-primary/[0.04] to-secondary/[0.06] border-y border-border">
+      <section className="px-4 py-14 md:py-18 bg-linear-to-b from-primary/[0.03] to-secondary/[0.05]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div className="max-w-2xl text-center md:text-left">
@@ -523,7 +551,7 @@ export function LandingPage() {
       </section>
 
       {/* O que você encontra */}
-      <section className="px-4 py-20">
+      <section className="px-4 py-14 md:py-18 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <Rotulo>Na plataforma</Rotulo>
@@ -549,7 +577,7 @@ export function LandingPage() {
       </section>
 
       {/* Perguntas frequentes */}
-      <section className="px-4 py-20 bg-card border-y border-border">
+      <section className="px-4 py-14 md:py-18 bg-muted/35">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 lg:gap-16">
           <div className="text-center lg:text-left">
             <Rotulo>Dúvidas</Rotulo>
@@ -597,8 +625,8 @@ export function LandingPage() {
       </section>
 
       {/* CTA final */}
-      <section className="px-4 py-20">
-        <div className="relative overflow-hidden max-w-5xl mx-auto rounded-3xl bg-linear-to-br from-primary to-secondary px-6 py-16 md:px-16 text-center shadow-2xl shadow-primary/20">
+      <section className="px-4 py-14 md:py-18 bg-white">
+        <div className="relative overflow-hidden max-w-5xl mx-auto rounded-3xl bg-linear-to-br from-primary to-secondary px-6 py-14 md:px-14 text-center shadow-xl shadow-primary/15">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-white/10" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-16 w-96 h-96 rounded-full bg-white/10" />
           <div className="relative">

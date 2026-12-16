@@ -4,33 +4,33 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* INOVA Brand Colors */
-  --inova-blue: #1A5276;
+  /* INOVA Brand Colors — azul mais luminoso para harmonizar com teal e acento quente */
+  --inova-blue: #1F6AA5;
   --inova-teal: #0D9488;
   --inova-orange: #E67E22;
   --inova-dark: #2C3E50;
   --inova-green: #10B981;
   
   /* Semantic tokens based on INOVA palette */
-  --background: #F8FAFC;
-  --foreground: #1F2937;
+  --background: #FAFCFF;
+  --foreground: #1E293B;
   --card: #FFFFFF;
-  --card-foreground: #1F2937;
+  --card-foreground: #1E293B;
   --popover: #FFFFFF;
-  --popover-foreground: #1F2937;
-  --primary: #1A5276;
+  --popover-foreground: #1E293B;
+  --primary: #1F6AA5;
   --primary-foreground: #FFFFFF;
   --secondary: #0D9488;
   --secondary-foreground: #FFFFFF;
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
   --accent: #E67E22;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #1A5276;
+  --border: #E6EDF5;
+  --input: #E2E8F0;
+  --ring: #1F6AA5;
   
   /* Chart colors for RIASEC */
   --chart-r: #EF4444;
@@ -124,7 +124,15 @@
 
 /* Smooth transitions for SPA navigation */
 .section-enter {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-float {
+  animation: heroFloat 5.5s ease-in-out infinite;
+}
+
+.hero-float-slow {
+  animation: heroFloat 7.5s ease-in-out infinite reverse;
 }
 
 @keyframes fadeIn {
@@ -135,6 +143,15 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
@@ -176,6 +193,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .section-enter,
+  .hero-float,
+  .hero-float-slow,
   .question-enter-next,
   .question-enter-prev {
     animation: none;
@@ -184,10 +203,12 @@
 
 /* Card hover effects */
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
 }
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 28px -10px rgba(31, 106, 165, 0.12);
 }
