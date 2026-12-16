@@ -10,6 +10,8 @@
   <a href="https://github.com/SaraCastilhos/INOVA/tree/tcc-v1">Ver entrega original do TCC (<code>tcc-v1</code>)</a>
 </p>
 
+![Página inicial do INOVA v2](docs/prints/landing.png)
+
 ## Sobre o projeto
 
 O INOVA é um sistema web de apoio à orientação profissional, voltado principalmente a jovens do Ensino Médio do Vale do Paranhana/RS e, secundariamente, a adultos em transição ou reorientação de carreira. Ele nasce de um problema concreto: a dificuldade de acesso a informações confiáveis sobre profissões e cursos da região, somada à dificuldade de autoconhecimento na hora de decidir o que seguir.
@@ -26,6 +28,19 @@ Esta versão foi separada da entrega acadêmica original (preservada na tag [`tc
 - **Conquistas públicas opcionais:** badges continuam privadas por padrão, com controle individual no perfil para escolher quais exibir no perfil público (sem ranking público e com o selo de especialista separado).
 - **Depoimentos sem travar na CBO:** quem ainda não vinculou uma ocupação da CBO no perfil pode publicar normalmente como *Experiência profissional*, mantendo o vínculo automático para quem já cadastrou a profissão no perfil.
 - **Refinamento visual:** paleta com azul primário mais luminoso (`#1F6AA5`), bússola RIASEC animada na abertura, menos bordas redundantes e fichas de profissão organizadas em cards.
+
+## Telas
+
+| Teste de interesses | Resultado |
+| --- | --- |
+| ![Pergunta do teste](docs/prints/teste-pergunta.png) | ![Resultado com código de Holland e hexágono](docs/prints/teste-resultado.png) |
+| **Guia de profissões** | **Página de uma profissão** |
+| ![Guia de profissões com filtros](docs/prints/guia.png) | ![Ficha do analista de desenvolvimento de sistemas](docs/prints/profissao.png) |
+
+<p align="center">
+  <img src="docs/prints/guia-celular.png" alt="Guia de profissões no celular" width="280"><br>
+  <sub>No celular, as três abas do guia cabem lado a lado e os filtros ficam recolhidos por padrão.</sub>
+</p>
 
 ## Funcionalidades
 
