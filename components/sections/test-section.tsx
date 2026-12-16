@@ -442,6 +442,19 @@ export function TestSection({ onNavigate }: TestSectionProps) {
                 O que mais chama sua atenção: {sintese}.
               </p>
             )}
+
+            <div className="pt-1 flex flex-col sm:flex-row gap-2">
+              <Button
+                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+                onClick={() => abrirNoGuia(topTypes[0])}
+              >
+                Explorar profissões do seu perfil
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <Button variant="outline" onClick={startTest}>
+                Refazer teste
+              </Button>
+            </div>
           </CardContent>
         </Card>
 

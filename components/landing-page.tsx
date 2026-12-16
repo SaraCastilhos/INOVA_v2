@@ -12,6 +12,8 @@ import {
   Mail,
   Search,
   Sparkles,
+  MapPin,
+  Building2,
 } from 'lucide-react'
 import { RIASEC_INFO, type RIASECType } from '@/lib/types'
 import { PROFISSOES } from '@/lib/guia'
@@ -223,7 +225,7 @@ export function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden px-4 pt-20 pb-24 md:pt-28 md:pb-32">
+      <section className="relative overflow-hidden px-4 pt-12 pb-16 md:pt-20 md:pb-24">
         {/* Fundo decorativo */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -top-32 left-1/2 -translate-x-[110%] w-[520px] h-[520px] rounded-full bg-primary/15 blur-3xl" />
@@ -240,48 +242,129 @@ export function LandingPage() {
           />
         </div>
 
-        <div className="relative max-w-4xl mx-auto text-center section-enter">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1] text-balance">
-            Descubra seu caminho profissional com o{' '}
-            <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
-              INOVA
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-10 lg:gap-12 items-center section-enter">
+          <div className="text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs sm:text-sm font-semibold mb-5">
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Vale do Paranhana/RS · Gratuito e sem cadastro
             </span>
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Faça um teste de interesses, conheça seu perfil e explore profissões que
-            combinam com você.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/auth/cadastro"
-              className="group w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-full shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2"
-            >
-              Descobrir minha profissão
-              <ArrowRight className="w-5 h-5 motion-safe:group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-            <Link
-              href="/auth/login"
-              className="w-full sm:w-auto px-8 py-4 bg-card/80 border border-border text-foreground font-medium rounded-full hover:bg-card hover:border-primary/30 transition-colors"
-            >
-              Já tenho conta
-            </Link>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
+              Explore seus interesses e encontre onde estudar no{' '}
+              <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+                INOVA
+              </span>
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 text-pretty">
+              Descubra seu perfil RIASEC, compare profissões com dados reais do mercado e veja quais instituições da região oferecem os cursos — tudo sem precisar criar conta.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3">
+              <Link
+                href="/?section=teste"
+                className="group w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-semibold rounded-full shadow-lg shadow-primary/25 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2"
+              >
+                Explorar meus interesses
+                <ArrowRight className="w-5 h-5 motion-safe:group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link
+                href="/?section=carreiras&tab=universidades"
+                className="w-full sm:w-auto px-7 py-3.5 bg-card/90 border border-border text-foreground font-semibold rounded-full hover:bg-card hover:border-secondary/40 hover:text-secondary transition-colors flex items-center justify-center gap-2"
+              >
+                <Building2 className="w-4 h-4 text-secondary" aria-hidden="true" />
+                Encontrar cursos na região
+              </Link>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center lg:justify-start gap-3">
+              <div className="flex -space-x-2" aria-hidden="true">
+                {TIPOS.map((tipo) => (
+                  <span
+                    key={tipo}
+                    className="w-8 h-8 rounded-full ring-2 ring-background flex items-center justify-center text-white text-xs font-bold"
+                    style={{ backgroundColor: RIASEC_INFO[tipo].cor }}
+                  >
+                    {tipo}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground text-left max-w-[14rem] sm:max-w-none">
+                80 profissões com CBO, salários e cursos presenciais da região
+              </p>
+            </div>
           </div>
 
-          <div className="mt-12 flex items-center justify-center gap-3">
-            <div className="flex -space-x-2" aria-hidden="true">
-              {TIPOS.map((tipo) => (
-                <span
-                  key={tipo}
-                  className="w-8 h-8 rounded-full ring-2 ring-background flex items-center justify-center text-white text-xs font-bold"
-                  style={{ backgroundColor: RIASEC_INFO[tipo].cor }}
-                >
-                  {tipo}
+          {/* Prévia do produto em uso */}
+          <div className="relative max-w-md mx-auto w-full lg:max-w-none">
+            <div className="rounded-3xl bg-card border border-border shadow-xl shadow-primary/10 p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Exemplo de resultado
+                  </span>
+                </div>
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+                  Código IAS
                 </span>
-              ))}
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="flex items-baseline gap-1.5 shrink-0">
+                  {(['I', 'A', 'S'] as RIASECType[]).map((t, i) => (
+                    <span
+                      key={t}
+                      className={`${i === 0 ? 'text-4xl' : i === 1 ? 'text-3xl' : 'text-2xl'} font-extrabold leading-none`}
+                      style={{ color: RIASEC_INFO[t].corForte }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-foreground truncate">
+                    Investigativo · Artístico · Social
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Pesquisar e resolver problemas, criar e ajudar pessoas
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-muted/60 border border-border p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-medium text-secondary">Profissão compatível</p>
+                    <p className="font-semibold text-foreground text-sm">
+                      Analista de desenvolvimento de sistemas
+                    </p>
+                  </div>
+                  <span
+                    className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold text-white"
+                    style={{ backgroundColor: RIASEC_INFO.I.cor }}
+                  >
+                    IC
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-xs">
+                  <span className="px-2 py-0.5 rounded-md bg-background border border-border text-foreground">
+                    FACCAT · Taquara
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-background border border-border text-foreground">
+                    CIMOL · Técnico
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-green-500/10 text-green-700 dark:text-green-400 font-medium">
+                    IFRS · Gratuito
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
+                <span>Use sem conta · Salve depois se quiser</span>
+                <Link href="/?section=carreiras" className="font-semibold text-primary hover:underline inline-flex items-center gap-1">
+                  Abrir guia
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
-            <p className="text-sm text-muted-foreground text-left max-w-[11rem] sm:max-w-none">
-              Baseado nos 6 tipos de interesse da teoria de John Holland
-            </p>
           </div>
         </div>
       </section>
@@ -525,13 +608,21 @@ export function LandingPage() {
             <p className="mt-4 text-lg text-white/85 max-w-xl mx-auto">
               Faça o teste e descubra quais profissões combinam com você.
             </p>
-            <Link
-              href="/auth/cadastro"
-              className="group mt-8 inline-flex items-center gap-2 whitespace-nowrap px-6 sm:px-8 py-4 bg-white text-primary font-semibold rounded-full shadow-lg hover:bg-white/90 transition-colors"
-            >
-              Descobrir minha profissão
-              <ArrowRight className="w-5 h-5 motion-safe:group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href="/?section=teste"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 sm:px-8 py-4 bg-white text-primary font-semibold rounded-full shadow-lg hover:bg-white/90 transition-colors"
+              >
+                Explorar meus interesses
+                <ArrowRight className="w-5 h-5 motion-safe:group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link
+                href="/?section=carreiras&tab=universidades"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 sm:px-8 py-4 bg-white/10 border border-white/30 text-white font-semibold rounded-full hover:bg-white/20 transition-colors"
+              >
+                Encontrar cursos na região
+              </Link>
+            </div>
           </div>
         </div>
       </section>

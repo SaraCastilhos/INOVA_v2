@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useAuth } from '@/contexts/auth-context'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -77,8 +78,28 @@ export function abrirGuiaNoTipo(userId: string | undefined, tipo: RIASECType) {
   }
 }
 
+/** Deixa o guia aberto em uma aba específica (ex.: 'universidades' ou 'ingresso'). */
+export function abrirGuiaNaAba(userId: string | undefined, tab: Tab) {
+  try {
+    const prev = readGuiaState(guiaKey(userId))
+    const state: GuiaState = {
+      tab,
+      tipo: prev.tipo ?? 'todos',
+      area: prev.area ?? 'todas',
+      busca: prev.busca ?? '',
+    }
+    window.sessionStorage.setItem(guiaKey(userId), JSON.stringify(state))
+  } catch {
+    // sessionStorage indisponível: o guia só abre na aba padrão.
+  }
+}
+
 export function CareersSection() {
   const { user, testResults } = useAuth()
+  const searchParams = useSearchParams()
+  const tabParam = searchParams.get('tab') as Tab | null
+  const validTabParam = tabParam && VALID_TABS.includes(tabParam) ? tabParam : null
+
   const lastTest = testResults?.[0]
   // Visitante (sem conta): vale o resultado do teste guardado no navegador.
   const [topVisitante] = useState<RIASECType[]>(() => {
@@ -90,13 +111,20 @@ export function CareersSection() {
 
   const storageKey = guiaKey(user?.id)
   const [saved] = useState(() => readGuiaState(storageKey))
-  const [activeTab, setActiveTab] = useState<Tab>(saved.tab ?? 'profissoes')
+  const [activeTab, setActiveTab] = useState<Tab>(validTabParam ?? saved.tab ?? 'profissoes')
+  const [showFiltersMobile, setShowFiltersMobile] = useState(false)
   // Filtro RIASEC só vale para quem já fez o teste (RN04).
   const [selectedFilter, setSelectedFilter] = useState<RIASECType | 'todos'>(
     jaFezTeste ? saved.tipo ?? 'todos' : 'todos'
   )
   const [areaFilter, setAreaFilter] = useState<string>(saved.area ?? 'todas')
   const [searchQuery, setSearchQuery] = useState(saved.busca ?? '')
+
+  useEffect(() => {
+    if (validTabParam) {
+      setActiveTab(validTabParam)
+    }
+  }, [validTabParam])
 
   useEffect(() => {
     try {
@@ -131,13 +159,14 @@ export function CareersSection() {
     ? ([lastTest.primary_type, lastTest.secondary_type, lastTest.tertiary_type].filter(Boolean) as RIASECType[])
     : topVisitante
 
-  const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
-    { id: 'profissoes', label: 'Profissões', icon: <Briefcase className="h-4 w-4" /> },
-    { id: 'ingresso', label: 'Formas de Ingresso', icon: <GraduationCap className="h-4 w-4" /> },
-    { id: 'universidades', label: 'Onde estudar', icon: <Building2 className="h-4 w-4" /> },
+  const tabs: { id: Tab; label: string; mobileLabel: string; icon: React.ReactNode }[] = [
+    { id: 'profissoes', label: 'Profissões', mobileLabel: 'Profissões', icon: <Briefcase className="h-4 w-4 shrink-0" /> },
+    { id: 'universidades', label: 'Onde estudar', mobileLabel: 'Onde estudar', icon: <Building2 className="h-4 w-4 shrink-0" /> },
+    { id: 'ingresso', label: 'Formas de Ingresso', mobileLabel: 'Ingresso', icon: <GraduationCap className="h-4 w-4 shrink-0" /> },
   ]
 
   const hasActiveFilters = selectedFilter !== 'todos' || areaFilter !== 'todas' || searchQuery.trim() !== ''
+  const activeFilterCount = (selectedFilter !== 'todos' ? 1 : 0) + (areaFilter !== 'todas' ? 1 : 0)
 
   const clearFilters = () => {
     setSelectedFilter('todos')
@@ -155,17 +184,20 @@ export function CareersSection() {
 
   return (
     <div className="space-y-6 section-enter">
-      {/* Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      {/* Tabs — no celular cabem as 3 sem cortar; no desktop ficam em linha */}
+      <div className="grid grid-cols-3 gap-1.5 sm:flex sm:gap-2">
         {tabs.map((tab) => (
           <Button
             key={tab.id}
             variant={activeTab === tab.id ? 'default' : 'outline'}
-            className={`flex items-center gap-2 whitespace-nowrap ${activeTab === tab.id ? 'bg-primary text-primary-foreground' : ''}`}
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 text-xs sm:text-sm whitespace-nowrap ${
+              activeTab === tab.id ? 'bg-primary text-primary-foreground' : ''
+            }`}
             onClick={() => setActiveTab(tab.id)}
           >
             {tab.icon}
-            {tab.label}
+            <span className="sm:hidden truncate">{tab.mobileLabel}</span>
+            <span className="hidden sm:inline">{tab.label}</span>
           </Button>
         ))}
       </div>
@@ -173,20 +205,34 @@ export function CareersSection() {
       {/* Profissões Tab */}
       {activeTab === 'profissoes' && (
         <div className="space-y-4">
-          {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar por profissão, atividade ou habilidade..."
-              className="w-full pl-10 pr-4 py-2.5 border border-input rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
-            />
+          {/* Search + botão compacto de filtros no celular */}
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar por profissão, atividade ou habilidade..."
+                className="w-full pl-10 pr-4 py-2.5 border border-input rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm"
+              />
+            </div>
+            <Button
+              type="button"
+              variant={showFiltersMobile || activeFilterCount > 0 ? 'default' : 'outline'}
+              className="md:hidden shrink-0 px-3 gap-1.5"
+              onClick={() => setShowFiltersMobile((v) => !v)}
+              aria-expanded={showFiltersMobile}
+            >
+              <Filter className="h-4 w-4" />
+              <span className="text-xs font-medium">
+                Filtros{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              </span>
+            </Button>
           </div>
 
-          {/* Filter */}
-          <Card>
+          {/* Filter — recolhível no celular para não empurrar a lista para baixo */}
+          <Card className={showFiltersMobile ? 'block' : 'hidden md:block'}>
             <CardContent className="pt-4 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex-1 min-w-[200px]">

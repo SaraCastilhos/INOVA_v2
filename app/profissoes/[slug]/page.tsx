@@ -132,6 +132,101 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
           </p>
         </div>
 
+        {/* Destaque para cursos na região e formas de ingresso */}
+        <div className="rounded-xl border border-secondary/30 bg-secondary/[0.04] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <School className="h-4 w-4 text-secondary" /> Onde estudar na região
+            </h2>
+            <Link
+              href="/?section=carreiras&tab=ingresso"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              Como ingressar (ENEM, SISU, PROUNI)
+            </Link>
+          </div>
+          {semExigencia && (
+            <p className="text-sm text-muted-foreground">
+              Esta profissão não exige curso técnico nem superior.
+              {cursos.length > 0 ? ' Estes cursos podem ajudar:' : ' Não há um curso específico a indicar.'}
+            </p>
+          )}
+          {!semExigencia && cursos.length === 0 && !profissao.cursos_nota && (
+            <p className="text-sm text-muted-foreground">Não há um curso específico a indicar.</p>
+          )}
+          {cursos.length > 0 && (
+            <ul className="space-y-2">
+              {cursos.map((c) => (
+                <li key={c.id} className="rounded-xl border border-border bg-card p-3">
+                  <p className="text-sm font-medium text-foreground">
+                    {c.nome}{' '}
+                    <span className="text-xs font-normal text-muted-foreground">
+                      · {NIVEL_LABEL[c.nivel]}
+                    </span>
+                  </p>
+                  {c.porRegiao.length === 0 ? (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Não encontramos este curso presencial nas instituições pesquisadas.
+                    </p>
+                  ) : (
+                    <dl className="mt-1.5 space-y-1">
+                      {c.porRegiao.map((g) => (
+                        <div key={g.regiao} className="text-xs">
+                          <dt className="inline text-muted-foreground">{REGIAO_LABEL[g.regiao]}: </dt>
+                          <dd className="inline">
+                            {g.ofertas.map((o, i) => (
+                              <span key={o.instituicao.id}>
+                                {i > 0 && ', '}
+                                <a
+                                  href={o.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-primary hover:underline font-medium"
+                                  title={o.instituicao.nome}
+                                >
+                                  {o.instituicao.sigla}
+                                </a>
+                                {o.instituicao.cidade !== REGIAO_LABEL[g.regiao] && (
+                                  <span className="text-muted-foreground"> ({o.instituicao.cidade})</span>
+                                )}
+                                {o.instituicao.gratuita && (
+                                  <span className="ml-1 rounded px-1 py-px text-[10px] font-medium bg-green-500/10 text-green-700 dark:text-green-400">
+                                    gratuita
+                                  </span>
+                                )}
+                              </span>
+                            ))}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {profissao.cursos_nota && (
+            <p className="text-sm text-muted-foreground">{profissao.cursos_nota}</p>
+          )}
+          {(cursos.length > 0 || profissao.cursos_nota) && (
+            <p className="text-xs text-muted-foreground">
+              Cursos presenciais, conferidos nos sites das instituições em{' '}
+              {fmtData(cursosAtualizadoEm)}. Para outras cidades e cursos a distância, procure
+              pelo nome do curso no{' '}
+              <a
+                href={EMEC_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                e-MEC
+              </a>
+              , o cadastro oficial de cursos superiores.
+            </p>
+          )}
+        </div>
+
         <div>
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2">
             <Wrench className="h-4 w-4" /> Atividades típicas
@@ -164,91 +259,6 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
           {FORMACAO_LABELS[profissao.formacao_requerida]}
           {profissao.regulamentada && profissao.conselho && (
             <span>· registro no {profissao.conselho}</span>
-          )}
-        </div>
-
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-1">
-            <School className="h-4 w-4" /> Onde estudar
-          </h2>
-          {semExigencia && (
-            <p className="text-sm text-muted-foreground mb-2">
-              Esta profissão não exige curso técnico nem superior.
-              {cursos.length > 0 ? ' Estes cursos podem ajudar:' : ' Não há um curso específico a indicar.'}
-            </p>
-          )}
-          {!semExigencia && cursos.length === 0 && !profissao.cursos_nota && (
-            <p className="text-sm text-muted-foreground mb-2">Não há um curso específico a indicar.</p>
-          )}
-          {cursos.length > 0 && (
-            <ul className="space-y-2">
-              {cursos.map((c) => (
-                <li key={c.id} className="rounded-xl border border-border p-3">
-                  <p className="text-sm font-medium text-foreground">
-                    {c.nome}{' '}
-                    <span className="text-xs font-normal text-muted-foreground">
-                      · {NIVEL_LABEL[c.nivel]}
-                    </span>
-                  </p>
-                  {c.porRegiao.length === 0 ? (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Não encontramos este curso presencial nas instituições pesquisadas.
-                    </p>
-                  ) : (
-                    <dl className="mt-1.5 space-y-1">
-                      {c.porRegiao.map((g) => (
-                        <div key={g.regiao} className="text-xs">
-                          <dt className="inline text-muted-foreground">{REGIAO_LABEL[g.regiao]}: </dt>
-                          <dd className="inline">
-                            {g.ofertas.map((o, i) => (
-                              <span key={o.instituicao.id}>
-                                {i > 0 && ', '}
-                                <a
-                                  href={o.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-primary hover:underline"
-                                  title={o.instituicao.nome}
-                                >
-                                  {o.instituicao.sigla}
-                                </a>
-                                {o.instituicao.cidade !== REGIAO_LABEL[g.regiao] && (
-                                  <span className="text-muted-foreground"> ({o.instituicao.cidade})</span>
-                                )}
-                                {o.instituicao.gratuita && (
-                                  <span className="ml-1 rounded px-1 py-px text-[10px] font-medium bg-green-500/10 text-green-700 dark:text-green-400">
-                                    gratuita
-                                  </span>
-                                )}
-                              </span>
-                            ))}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {profissao.cursos_nota && (
-            <p className="text-sm text-muted-foreground mt-2">{profissao.cursos_nota}</p>
-          )}
-          {(cursos.length > 0 || profissao.cursos_nota) && (
-            <p className="text-xs text-muted-foreground mt-2">
-              Cursos presenciais, conferidos nos sites das instituições em{' '}
-              {fmtData(cursosAtualizadoEm)}. Para outras cidades e cursos a distância, procure
-              pelo nome do curso no{' '}
-              <a
-                href={EMEC_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                e-MEC
-              </a>
-              , o cadastro oficial de cursos superiores.
-            </p>
           )}
         </div>
 

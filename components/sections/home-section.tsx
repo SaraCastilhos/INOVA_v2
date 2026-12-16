@@ -5,10 +5,11 @@ import { useAuth } from '@/contexts/auth-context'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { RIASEC_INFO, type RIASECType } from '@/lib/types'
-import { Target, Briefcase, ArrowRight, Sparkles, TrendingUp } from 'lucide-react'
+import { Target, Briefcase, Building2, ArrowRight, Sparkles, TrendingUp } from 'lucide-react'
 import Image from 'next/image'
 import type { Section } from '@/components/bottom-navigation'
 import { ConviteConta } from '@/components/convite-conta'
+import { abrirGuiaNaAba } from '@/components/sections/careers-section'
 import { pontuar } from '@/lib/instruments'
 import { lerTestePendente } from '@/lib/teste-pendente'
 
@@ -99,42 +100,77 @@ export function HomeSection({ onNavigate }: HomeSectionProps) {
                 <Target className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground">Descubra seu perfil</h3>
+                <h3 className="font-semibold text-foreground">Explore seus interesses</h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Faça o teste RIASEC e descubra quais carreiras combinam com você
+                  Faça o teste RIASEC sem precisar criar conta e descubra profissões alinhadas ao seu perfil
                 </p>
               </div>
-              <Button
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-                onClick={() => onNavigate('teste')}
-              >
-                Fazer teste agora
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button
+                  className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+                  onClick={() => onNavigate('teste')}
+                >
+                  Explorar meus interesses
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => {
+                    abrirGuiaNaAba(user?.id, 'universidades')
+                    onNavigate('carreiras')
+                  }}
+                >
+                  <Building2 className="mr-2 h-4 w-4 text-secondary" />
+                  Onde estudar na região
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
       )}
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
         <Card className="card-hover cursor-pointer" onClick={() => onNavigate('teste')}>
-          <CardContent className="pt-6 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-3">
-              <Target className="h-6 w-6 text-primary" />
+          <CardContent className="pt-5 pb-4 px-2 sm:px-6 text-center">
+            <div className="mx-auto w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center mb-2.5">
+              <Target className="h-5 w-5 text-primary" />
             </div>
-            <h3 className="font-semibold text-foreground text-sm">Teste RIASEC</h3>
-            <p className="text-xs text-muted-foreground mt-1">Descubra seu perfil</p>
+            <h3 className="font-semibold text-foreground text-xs sm:text-sm">Interesses</h3>
+            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">Teste RIASEC</p>
           </CardContent>
         </Card>
 
-        <Card className="card-hover cursor-pointer" onClick={() => onNavigate('carreiras')}>
-          <CardContent className="pt-6 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mb-3">
-              <Briefcase className="h-6 w-6 text-secondary" />
+        <Card
+          className="card-hover cursor-pointer"
+          onClick={() => {
+            abrirGuiaNaAba(user?.id, 'profissoes')
+            onNavigate('carreiras')
+          }}
+        >
+          <CardContent className="pt-5 pb-4 px-2 sm:px-6 text-center">
+            <div className="mx-auto w-11 h-11 rounded-full bg-secondary/10 flex items-center justify-center mb-2.5">
+              <Briefcase className="h-5 w-5 text-secondary" />
             </div>
-            <h3 className="font-semibold text-foreground text-sm">Carreiras</h3>
-            <p className="text-xs text-muted-foreground mt-1">Explore profissões</p>
+            <h3 className="font-semibold text-foreground text-xs sm:text-sm">Profissões</h3>
+            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">80 fichas do guia</p>
+          </CardContent>
+        </Card>
+
+        <Card
+          className="card-hover cursor-pointer"
+          onClick={() => {
+            abrirGuiaNaAba(user?.id, 'universidades')
+            onNavigate('carreiras')
+          }}
+        >
+          <CardContent className="pt-5 pb-4 px-2 sm:px-6 text-center">
+            <div className="mx-auto w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center mb-2.5">
+              <Building2 className="h-5 w-5 text-accent" />
+            </div>
+            <h3 className="font-semibold text-foreground text-xs sm:text-sm">Onde estudar</h3>
+            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">Cursos na região</p>
           </CardContent>
         </Card>
       </div>
