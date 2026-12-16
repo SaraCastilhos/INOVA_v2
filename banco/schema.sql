@@ -684,6 +684,7 @@ create table if not exists public.user_badges (
   id uuid primary key default uuid_generate_v4(),
   user_id uuid references public.profiles(id) on delete cascade not null,
   badge_id uuid references public.badges(id) on delete cascade not null,
+  is_public boolean not null default false,
   earned_at timestamptz not null default now(),
   unique(user_id, badge_id)
 );
@@ -692,6 +693,14 @@ alter table public.user_badges enable row level security;
 
 create policy "Users can view own badges" on public.user_badges
   for select using (auth.uid() = user_id);
+
+create policy "Anyone can view public badges" on public.user_badges
+  for select using (is_public = true);
+
+create policy "Users can update own badge visibility" on public.user_badges
+  for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
 
 -- Sem policy de insert: as badges são concedidas só pelo banco, por gatilho
 -- (migração 020 — ver "BADGES CONCEDIDAS PELO BANCO" no fim do arquivo).
@@ -1566,4 +1575,5 @@ create trigger trg_conceder_badges
 -- ------------------------------------------------
 drop policy if exists "System can insert badges" on public.user_badges;
 revoke insert, update, delete on public.user_badges from anon, authenticated;
+grant update (is_public) on public.user_badges to authenticated;
 
