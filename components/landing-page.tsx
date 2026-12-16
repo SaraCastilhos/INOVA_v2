@@ -394,10 +394,10 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero unificado */}
-      <section className="relative overflow-hidden px-4 pt-6 pb-12 md:pt-8 md:pb-16 md:min-h-dvh bg-linear-to-b from-white to-background">
-        <div className="relative w-full max-w-6xl mx-auto space-y-8 md:space-y-12 section-enter">
-          {/* Faixa rápida para quem já fez o teste */}
-          {topTipos.length > 0 && (
+      <section className="relative overflow-hidden px-4 pt-6 pb-12 md:py-8 md:min-h-dvh md:flex md:flex-col bg-linear-to-b from-white to-background">
+        {/* Faixa rápida rente ao topo para quem já fez o teste */}
+        {topTipos.length > 0 && (
+          <div className="relative w-full max-w-6xl mx-auto mb-6 md:mb-0 section-enter">
             <div className="rounded-2xl bg-card border border-border/60 shadow-xs p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
                 <span className="text-sm font-medium text-foreground">
@@ -438,9 +438,11 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 </button>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          <div className="grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-8 items-center">
+        <div className="relative w-full max-w-6xl mx-auto md:flex-1 md:flex md:items-center section-enter">
+          <div className="w-full grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-8 items-center">
             <div className="text-center lg:text-left">
               <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
                 Explore seus interesses e encontre onde estudar no{' '}
