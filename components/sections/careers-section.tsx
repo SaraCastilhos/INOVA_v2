@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { PROFISSOES, FORMAS_INGRESSO, AREAS, guiaAtualizadoEm } from '@/lib/guia'
 import { OndeEstudarTab } from './onde-estudar-tab'
 import { RIASEC_INFO, type RIASECType } from '@/lib/types'
-import { fmtBRL, fmtData, normalizarBusca, salarioEhCaged } from '@/lib/format'
+import { correspondeBusca, fmtBRL, fmtData, normalizarBusca, salarioEhCaged } from '@/lib/format'
 import { pontuar } from '@/lib/instruments'
 import { lerTestePendente } from '@/lib/teste-pendente'
 import {
@@ -177,8 +177,7 @@ export function CareersSection() {
   const filteredProfissoes = PROFISSOES.filter((p) => {
     const matchesTipo = selectedFilter === 'todos' || p.riasec_primary === selectedFilter
     const matchesArea = areaFilter === 'todas' || p.area === areaFilter
-    const query = normalizarBusca(searchQuery.trim())
-    const matchesSearch = !query || TEXTO_BUSCA.get(p.slug)!.includes(query)
+    const matchesSearch = correspondeBusca(TEXTO_BUSCA.get(p.slug)!, searchQuery, true)
     return matchesTipo && matchesArea && matchesSearch
   })
 

@@ -9,10 +9,25 @@ export const fmtData = (iso: string) => {
   return d && m && y ? `${d}/${m}/${y}` : iso
 }
 
-// Para busca: tira acentos e caixa, assim "medico" acha "Médico" e
-// "tecnico" acha "Técnico em…".
+// Para busca: tira acentos, pontuação simples, espaços extras e caixa,
+// assim "medico" acha "Médico", "front end" acha "front-end" e
+// "tecnico ti" acha "Técnico em TI".
 export const normalizarBusca = (texto: string) =>
-  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[-_.,;:!?()\/]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+/** Verifica se todos os termos da busca aparecem no texto alvo (sem acento/caixa). */
+export const correspondeBusca = (textoAlvo: string, consulta: string, alvoJaNormalizado = false) => {
+  const q = normalizarBusca(consulta)
+  if (!q) return true
+  const alvo = alvoJaNormalizado ? textoAlvo : normalizarBusca(textoAlvo)
+  return q.split(' ').every((termo) => alvo.includes(termo))
+}
 
 // Os salários do guia vêm, quase todos, do Novo CAGED (via Portal Salário):
 // registros de contratações e desligamentos com carteira assinada. Isso fica

@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import type { Experience, ExperienceComment, ForumTopic, PublicProfile, CommunityTab, ForumReply, ReportableContentType, SpecialistRequest } from '@/lib/types'
 import { PUBLIC_PROFILE_COLUMNS } from '@/lib/types'
+import { correspondeBusca } from '@/lib/format'
 import {
   descreverFormacao,
   descreverProfissao,
@@ -429,13 +430,12 @@ function ExperiencesTab({
     )
   }
 
-  const query = searchQuery.trim().toLowerCase()
-  const filteredExperiences = query
-    ? experiences.filter(
-        (exp) =>
-          exp.author_name.toLowerCase().includes(query) ||
-          exp.profession.toLowerCase().includes(query) ||
-          exp.content.toLowerCase().includes(query)
+  const filteredExperiences = searchQuery.trim()
+    ? experiences.filter((exp) =>
+        correspondeBusca(
+          [exp.author_name, exp.profiles?.display_name ?? '', exp.profession, exp.content].join('\n'),
+          searchQuery,
+        ),
       )
     : experiences
 
@@ -477,7 +477,7 @@ function ExperiencesTab({
       {filteredExperiences.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-50" />
-          {query ? (
+          {searchQuery.trim() ? (
             <p>Nenhum depoimento encontrado para &quot;{searchQuery}&quot;.</p>
           ) : (
             <>
@@ -1196,12 +1196,12 @@ function ForumTab({
     )
   }
 
-  const query = searchQuery.trim().toLowerCase()
-  const filteredTopics = query
-    ? topics.filter(
-        (topic) =>
-          topic.title.toLowerCase().includes(query) ||
-          topic.content.toLowerCase().includes(query)
+  const filteredTopics = searchQuery.trim()
+    ? topics.filter((topic) =>
+        correspondeBusca(
+          [topic.title, topic.content, topic.profiles?.display_name ?? ''].join('\n'),
+          searchQuery,
+        ),
       )
     : topics
 
@@ -1231,7 +1231,7 @@ function ForumTab({
       {filteredTopics.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           <MessageCircle className="w-12 h-12 mx-auto mb-4 opacity-50" />
-          {query ? (
+          {searchQuery.trim() ? (
             <p>Nenhum tópico encontrado para &quot;{searchQuery}&quot;.</p>
           ) : (
             <>
