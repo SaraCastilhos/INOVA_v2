@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ChevronDown,
   Mail,
-  MapPin,
 } from 'lucide-react'
 import { useAuth } from '@/contexts/auth-context'
 import { RIASEC_INFO, type RIASECType } from '@/lib/types'
@@ -267,26 +266,27 @@ function IlustracaoCaminhos() {
         </defs>
 
         {/* Anel externo da bússola */}
-        <circle cx={cx} cy={cy} r={155} fill="white" fillOpacity="0.55" stroke="url(#bussola-anel)" strokeWidth="1.5" />
-        <circle cx={cx} cy={cy} r={140} fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="3 5" />
-
-        {/* Marcações de grau */}
-        {ticks.map((t, idx) => (
-          <line
-            key={idx}
-            x1={t.x1}
-            y1={t.y1}
-            x2={t.x2}
-            y2={t.y2}
-            stroke={t.major ? 'var(--primary)' : 'var(--border)'}
-            strokeOpacity={t.major ? 0.5 : 0.9}
-            strokeWidth={t.major ? 1.75 : 1}
-            strokeLinecap="round"
-          />
-        ))}
+        <circle cx={cx} cy={cy} r={155} fill="white" fillOpacity="0.6" stroke="url(#bussola-anel)" strokeWidth="1.5" />
+        <g className="compass-spin">
+          <circle cx={cx} cy={cy} r={142} fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="3 5" />
+          {/* Marcações de grau */}
+          {ticks.map((t, idx) => (
+            <line
+              key={idx}
+              x1={t.x1}
+              y1={t.y1}
+              x2={t.x2}
+              y2={t.y2}
+              stroke={t.major ? 'var(--primary)' : 'var(--border)'}
+              strokeOpacity={t.major ? 0.55 : 0.9}
+              strokeWidth={t.major ? 1.75 : 1}
+              strokeLinecap="round"
+            />
+          ))}
+        </g>
 
         {/* Hexágono estrutural e teia interna */}
-        <polygon points={hexExterno} fill="white" fillOpacity="0.7" stroke="var(--border)" strokeWidth="1.25" />
+        <polygon points={hexExterno} fill="white" fillOpacity="0.72" stroke="var(--border)" strokeWidth="1.25" />
         {[0.66, 0.35].map((escala) => (
           <polygon
             key={escala}
@@ -314,20 +314,23 @@ function IlustracaoCaminhos() {
           />
         ))}
 
-        {/* Área do perfil simulado */}
+        {/* Área do perfil simulado com pulso suave */}
         <polygon
           points={hexPerfil}
           fill="url(#bussola-perfil)"
           stroke="var(--primary)"
           strokeWidth="2"
           strokeLinejoin="round"
+          className="compass-pulse"
         />
 
-        {/* Agulha da bússola no centro */}
-        <g transform={`translate(${cx}, ${cy}) rotate(35)`}>
-          <polygon points="0,-34 8,0 -8,0" fill="url(#agulha-norte)" />
-          <polygon points="0,34 8,0 -8,0" fill="#CBD5E1" />
-          <circle cx="0" cy="0" r="6" fill="white" stroke="var(--primary)" strokeWidth="2.5" />
+        {/* Agulha da bússola com movimento suave no centro */}
+        <g className="compass-needle">
+          <g transform={`translate(${cx}, ${cy})`}>
+            <polygon points="0,-36 8,0 -8,0" fill="url(#agulha-norte)" />
+            <polygon points="0,36 8,0 -8,0" fill="#CBD5E1" />
+            <circle cx="0" cy="0" r="6" fill="white" stroke="var(--primary)" strokeWidth="2.5" />
+          </g>
         </g>
 
         {/* Polos RIASEC */}
@@ -393,35 +396,40 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         <div className="relative max-w-6xl mx-auto space-y-8 section-enter">
           {/* Faixa rápida para quem já fez o teste */}
           {topTipos.length > 0 && (
-            <div className="rounded-2xl bg-card border border-border/70 shadow-xs p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {visitante ? 'Seu último resultado:' : `Olá, ${profile?.display_name} · Seu perfil:`}
+            <div className="rounded-2xl bg-card border border-border/60 shadow-xs p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
+                <span className="text-sm font-medium text-foreground">
+                  {visitante
+                    ? 'Seu último perfil:'
+                    : `Olá, ${profile?.display_name?.split(' ')[0]} · seu perfil:`}
                 </span>
-                <div className="flex items-center gap-1.5">
-                  {topTipos.map((tipo) => (
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {topTipos.map((tipo, i) => (
                     <span
                       key={tipo}
-                      className="px-2.5 py-0.5 rounded-full text-xs font-bold text-white"
-                      style={{ backgroundColor: RIASEC_INFO[tipo].cor }}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-muted/80 text-foreground"
                     >
-                      {tipo} · {RIASEC_INFO[tipo].nome}
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: RIASEC_INFO[tipo].cor }}
+                      />
+                      <span>{i + 1}° {RIASEC_INFO[tipo].nome}</span>
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => irPara(visitante ? 'teste' : 'perfil')}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-border hover:bg-muted transition-colors"
+                  className="px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold border border-border/80 hover:bg-muted transition-colors text-center"
                 >
                   Ver detalhes
                 </button>
                 <button
                   type="button"
                   onClick={() => irPara('carreiras', 'profissoes')}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors inline-flex items-center gap-1"
+                  className="px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors inline-flex items-center justify-center gap-1"
                 >
                   Explorar profissões
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -432,10 +440,6 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
           <div className="grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-10 lg:gap-8 items-center">
             <div className="text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/10 text-secondary text-xs sm:text-sm font-semibold mb-5">
-                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                Vale do Paranhana/RS · Gratuito e sem cadastro
-              </span>
               <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight text-foreground leading-[1.1] text-balance">
                 Explore seus interesses e encontre onde estudar no{' '}
                 <span className="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">

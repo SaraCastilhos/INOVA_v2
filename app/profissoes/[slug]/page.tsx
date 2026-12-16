@@ -133,7 +133,7 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
         </div>
 
         {/* Destaque para cursos na região e formas de ingresso */}
-        <div className="rounded-xl border border-secondary/30 bg-secondary/[0.04] p-4 space-y-3">
+        <div className="rounded-xl border border-border/70 bg-card shadow-xs p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
               <School className="h-4 w-4 text-secondary" /> Onde estudar na região

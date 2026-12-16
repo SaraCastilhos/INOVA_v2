@@ -95,8 +95,8 @@ export function BottomNavigation({ activeSection, onNavigate, visitante = false 
           })}
         </div>
 
-        <div className="p-4">
-          {visitante ? (
+        {visitante && (
+          <div className="p-4">
             <div className="flex flex-col gap-2">
               <Link
                 href="/auth/cadastro"
@@ -111,12 +111,8 @@ export function BottomNavigation({ activeSection, onNavigate, visitante = false 
                 Entrar
               </Link>
             </div>
-          ) : (
-            <p className="text-xs text-muted-foreground text-center">
-              INOVA · Vale do Paranhana
-            </p>
-          )}
-        </div>
+          </div>
+        )}
       </nav>
     </>
   )

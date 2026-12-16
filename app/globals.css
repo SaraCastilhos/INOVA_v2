@@ -135,6 +135,24 @@
   animation: heroFloat 7.5s ease-in-out infinite reverse;
 }
 
+.compass-spin {
+  transform-box: view-box;
+  transform-origin: 210px 190px;
+  animation: compassSpin 48s linear infinite;
+}
+
+.compass-needle {
+  transform-box: view-box;
+  transform-origin: 210px 190px;
+  animation: compassNeedle 6s ease-in-out infinite;
+}
+
+.compass-pulse {
+  transform-box: view-box;
+  transform-origin: 210px 190px;
+  animation: compassPulse 4s ease-in-out infinite;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -152,6 +170,35 @@
   }
   50% {
     transform: translateY(-6px);
+  }
+}
+
+@keyframes compassSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes compassNeedle {
+  0%, 100% {
+    transform: rotate(28deg);
+  }
+  50% {
+    transform: rotate(46deg);
+  }
+}
+
+@keyframes compassPulse {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.24;
+    transform: scale(1.03);
   }
 }
 
@@ -195,6 +242,9 @@
   .section-enter,
   .hero-float,
   .hero-float-slow,
+  .compass-spin,
+  .compass-needle,
+  .compass-pulse,
   .question-enter-next,
   .question-enter-prev {
     animation: none;
