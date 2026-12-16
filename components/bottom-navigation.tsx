@@ -53,14 +53,21 @@ export function BottomNavigation({ activeSection, onNavigate, visitante = false 
       {/* Desktop Sidebar Navigation */}
       <nav className="hidden md:flex fixed left-0 top-0 bottom-0 z-40 w-56 flex-col bg-card/95 border-r border-border/60">
         <div className="px-5 pt-6 pb-4">
-          <Image
-            src="/images/logo-inova.png"
-            alt="INOVA"
-            width={376}
-            height={216}
-            preload
-            className="h-9 w-auto"
-          />
+          <button
+            type="button"
+            onClick={() => onNavigate('inicio')}
+            className="block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            title="Voltar para o início"
+          >
+            <Image
+              src="/images/logo-inova.png"
+              alt="INOVA"
+              width={376}
+              height={216}
+              preload
+              className="h-9 w-auto"
+            />
+          </button>
         </div>
         
         <div className="flex-1 px-3 py-2 space-y-1">

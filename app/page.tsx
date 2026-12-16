@@ -9,9 +9,8 @@ import { ConviteConta } from '@/components/convite-conta'
 import { lerTestePendente, limparTestePendente, contaDoCadastro } from '@/lib/teste-pendente'
 import { pontuar, respostasParaVetor } from '@/lib/instruments'
 import { BottomNavigation, type Section } from '@/components/bottom-navigation'
-import { HomeSection } from '@/components/sections/home-section'
 import { TestSection } from '@/components/sections/test-section'
-import { CareersSection } from '@/components/sections/careers-section'
+import { CareersSection, abrirGuiaNaAba } from '@/components/sections/careers-section'
 import { CommunitySection } from '@/components/sections/community-section'
 import { ProfileSection } from '@/components/sections/profile-section'
 import { LandingPage } from '@/components/landing-page'
@@ -55,16 +54,23 @@ function AppContent() {
   // "Continuar sem conta" do login/cadastro leva para "/?section=inicio".
   const visitante = !user || !profile
 
-  const navigate = (section: Section) => {
+  useEffect(() => {
+    setActiveSection(initialSection)
+  }, [initialSection])
+
+  const navigate = (section: Section, tab?: 'profissoes' | 'ingresso' | 'universidades') => {
+    if (section === 'carreiras' && tab) {
+      abrirGuiaNaAba(user?.id, tab)
+    }
     setActiveSection(section)
-    // replaceState (e não push): trocar de aba continua sem criar entradas
-    // novas no histórico, como antes — só atualiza a URL da entrada atual.
-    // O visitante mantém "?section=inicio" na URL: "/" sem seção é a landing.
-    window.history.replaceState(
-      null,
-      '',
-      section === 'inicio' && !visitante ? '/' : `/?section=${section}`
-    )
+    const query =
+      section === 'inicio'
+        ? '/'
+        : section === 'carreiras' && tab
+          ? `/?section=carreiras&tab=${tab}`
+          : `/?section=${section}`
+    window.history.replaceState(null, '', query)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   // Teste feito sem conta → grava na conta nova criada depois dele (ver
@@ -96,14 +102,10 @@ function AppContent() {
     return <LoadingShell />
   }
 
-  if (visitante && !sectionParam) {
-    return <LandingPage />
-  }
-
   const renderSection = () => {
     switch (activeSection) {
       case 'inicio':
-        return <HomeSection onNavigate={navigate} />
+        return <LandingPage onNavigate={navigate} />
       case 'teste':
         return <TestSection onNavigate={navigate} />
       case 'carreiras':
@@ -127,27 +129,34 @@ function AppContent() {
           <ProfileSection onNavigate={navigate} />
         )
       default:
-        return <HomeSection onNavigate={navigate} />
+        return <LandingPage onNavigate={navigate} />
     }
   }
 
   return (
     <div className="min-h-screen bg-background">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 bg-card border-b border-border md:hidden">
+      <header className="sticky top-0 z-30 bg-card/90 backdrop-blur-md border-b border-border/60 md:hidden">
         <div className="relative flex items-center justify-center h-14 px-4">
-          <Image
-            src="/images/logo-inova.png"
-            alt="INOVA"
-            width={376}
-            height={216}
-            preload
-            className="h-8 w-auto"
-          />
+          <button
+            type="button"
+            onClick={() => navigate('inicio')}
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            title="Voltar para o início"
+          >
+            <Image
+              src="/images/logo-inova.png"
+              alt="INOVA"
+              width={376}
+              height={216}
+              preload
+              className="h-8 w-auto"
+            />
+          </button>
           {visitante && (
             <Link
               href="/auth/login"
-              className="absolute right-4 text-sm font-medium text-primary hover:underline"
+              className="absolute right-4 text-sm font-semibold text-primary hover:underline"
             >
               Entrar
             </Link>
@@ -157,7 +166,7 @@ function AppContent() {
 
       {/* Main Content */}
       <main className="pb-20 md:pb-0 md:pl-56">
-        <div className="max-w-4xl mx-auto px-4 py-5 md:px-8 md:py-8">
+        <div className={activeSection === 'inicio' ? 'w-full' : 'max-w-4xl mx-auto px-4 py-5 md:px-8 md:py-8'}>
           <div className="section-enter">
             {renderSection()}
           </div>

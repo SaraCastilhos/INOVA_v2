@@ -72,7 +72,7 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
     <div className="min-h-screen flex flex-col bg-background">
       <header className="p-4 border-b border-border">
         <Link
-          href="/?section=carreiras"
+          href="/?section=carreiras&tab=profissoes"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
