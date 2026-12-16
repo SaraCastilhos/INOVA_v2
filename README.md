@@ -5,9 +5,9 @@
 <h1 align="center">INOVA — Plataforma de Apoio à Orientação Profissional (v2)</h1>
 
 <p align="center">
-  Evolução do Trabalho de Conclusão de Curso de <strong>Sara Amabili Castilhos</strong> (Desenvolvimento Web)<br>
+  Projeto de <strong>Sara Amabili Castilhos</strong> (Desenvolvimento Web)<br>
   <a href="https://inovav2.vercel.app"><strong>inovav2.vercel.app</strong></a> ·
-  <a href="https://github.com/SaraCastilhos/INOVA/tree/tcc-v1">Ver entrega original do TCC (<code>tcc-v1</code>)</a>
+  <a href="https://github.com/SaraCastilhos/INOVA/tree/tcc-v1">Ver versão original do TCC (<code>tcc-v1</code>)</a>
 </p>
 
 ![Página inicial do INOVA v2](docs/prints/landing.png)
@@ -18,9 +18,9 @@ O INOVA é um sistema web de apoio à orientação profissional, voltado princip
 
 O objetivo é reduzir a indecisão e a ansiedade ligadas à escolha profissional, funcionando como **ferramenta complementar** — o INOVA não substitui a avaliação de um psicólogo ou orientador profissional habilitado.
 
-## Evolução em relação ao TCC (`tcc-v1`)
+## Novidades desta versão
 
-Esta versão foi separada da entrega acadêmica original (preservada na tag [`tcc-v1`](https://github.com/SaraCastilhos/INOVA/tree/tcc-v1)) para aprimorar usabilidade, fluxo de navegação, visual e regras da comunidade:
+A partir da versão acadêmica original ([`tcc-v1`](https://github.com/SaraCastilhos/INOVA/tree/tcc-v1)), esta segunda versão traz melhorias de navegação, busca e comunidade:
 
 - **Entrada única e sem barreira de cadastro:** página inicial unificada dentro da navegação principal do app, levando diretamente para **Explorar meus interesses** ou **Encontrar cursos na região** sem exigir conta.
 - **Caminho direto até onde estudar:** atalho para cursos presenciais do Vale do Paranhana e arredores logo na abertura, aba **Onde estudar** visível sem cortes no celular, filtros recolhíveis no mobile e destaque para **Onde estudar na região** + **Como ingressar** na ficha de cada profissão.

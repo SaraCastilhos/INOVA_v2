@@ -394,8 +394,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero unificado */}
-      <section className="relative overflow-hidden px-4 py-10 md:py-12 md:min-h-dvh md:flex md:items-center bg-linear-to-b from-white to-background">
-        <div className="relative w-full max-w-6xl mx-auto space-y-8 section-enter">
+      <section className="relative overflow-hidden px-4 pt-6 pb-12 md:pt-8 md:pb-16 md:min-h-dvh bg-linear-to-b from-white to-background">
+        <div className="relative w-full max-w-6xl mx-auto space-y-8 md:space-y-12 section-enter">
           {/* Faixa rápida para quem já fez o teste */}
           {topTipos.length > 0 && (
             <div className="rounded-2xl bg-card border border-border/60 shadow-xs p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
