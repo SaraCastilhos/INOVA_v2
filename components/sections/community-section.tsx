@@ -357,13 +357,15 @@ function ExperiencesTab({
     toast.success('Depoimento excluído.')
   }
 
-  // A profissão não vai no insert: o banco copia a do perfil (migração 017).
-  const handleSubmitExperience = async (data: { content: string }) => {
+  // Se o perfil tiver profissão CBO, o banco copia automaticamente; caso
+  // contrário, usa a área/profissão informada livremente (ou padrão).
+  const handleSubmitExperience = async (data: { content: string; profession?: string }) => {
     if (!user) return
 
     const { error } = await supabase.from('experiences').insert({
       user_id: user.id,
       content: data.content,
+      profession: data.profession?.trim() || 'Experiência profissional',
       status: 'approved'
     })
 
@@ -893,37 +895,23 @@ function ExperienceFormModal({
   initial
 }: {
   onClose: () => void
-  onSubmit: (data: { content: string }) => Promise<void>
+  onSubmit: (data: { content: string; profession?: string }) => Promise<void>
   initial?: { profession: string; content: string }
 }) {
-  const { profile, updateProfile } = useAuth()
+  const { profile } = useAuth()
   const isEdit = !!initial
   const [content, setContent] = useState(initial?.content ?? '')
+  const [customProfession, setCustomProfession] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const temProfissao = !!profile?.profession_cbo && !!profile.profession_title
-  const [campos, setCampos] = useState<CamposProfissao>({
-    profissao: null,
-    status: null,
-    experiencia: null
-  })
-  const precisaProfissao = !isEdit && !temProfissao
-  const podeEnviar =
-    !!content.trim() && !submitting && (!precisaProfissao || camposProfissaoValidos(campos))
+  const podeEnviar = !!content.trim() && !submitting
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!podeEnviar) return
 
     setSubmitting(true)
-    if (precisaProfissao) {
-      const { error } = await updateProfile(camposProfissaoParaPerfil(campos))
-      if (error) {
-        setSubmitting(false)
-        toast.error('Não foi possível salvar sua profissão. Tente novamente.')
-        return
-      }
-    }
-    await onSubmit({ content })
+    await onSubmit({ content, profession: customProfession })
     setSubmitting(false)
   }
 
@@ -959,12 +947,21 @@ function ExperienceFormModal({
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                Antes do primeiro depoimento, conte qual é a sua profissão. Ela fica salva no seu
-                perfil e aparece nos seus depoimentos.
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Profissão ou área <span className="text-muted-foreground font-normal">(opcional)</span>
+              </label>
+              <input
+                type="text"
+                value={customProfession}
+                onChange={(e) => setCustomProfession(e.target.value)}
+                maxLength={120}
+                placeholder="Ex: Designer, Estudante de TI, Autônomo..."
+                className="w-full px-4 py-2.5 border border-input rounded-lg bg-background text-foreground"
+              />
+              <p className="text-xs text-muted-foreground mt-1.5">
+                Se quiser, você também pode vincular uma ocupação oficial da CBO no seu Perfil.
               </p>
-              <CamposProfissaoForm value={campos} onChange={setCampos} />
             </div>
           )}
 

@@ -873,13 +873,18 @@ begin
   from public.profiles
   where id = auth.uid();
 
-  if v_cbo is null or v_title is null then
-    raise exception 'Informe sua profissão no perfil antes de publicar um depoimento.';
+  if v_cbo is not null and v_title is not null then
+    new.profession := v_title;
+    new.profession_cbo := v_cbo;
+    new.profession_status := v_status;
+  else
+    new.profession := coalesce(
+      nullif(left(btrim(new.profession), 120), ''),
+      'Experiência profissional'
+    );
+    new.profession_cbo := null;
+    new.profession_status := null;
   end if;
-
-  new.profession := v_title;
-  new.profession_cbo := v_cbo;
-  new.profession_status := v_status;
   return new;
 end;
 $$;
