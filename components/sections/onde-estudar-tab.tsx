@@ -41,11 +41,11 @@ export function OndeEstudarTab() {
 
   return (
     <div className="space-y-4">
-      <Card className="bg-secondary/5 border-secondary/20">
+      <Card className="bg-card border-border/80 shadow-xs">
         <CardContent className="pt-4 space-y-3">
-          <div className="flex items-center gap-2 text-secondary">
+          <div className="flex items-center gap-2 text-primary">
             <MapPin className="h-5 w-5" />
-            <span className="font-medium">Vale do Paranhana, Vale do Sinos e Porto Alegre</span>
+            <span className="font-semibold text-foreground">Vale do Paranhana, Vale do Sinos e Porto Alegre</span>
           </div>
           <p className="text-sm text-muted-foreground">
             Cursos presenciais ligados às profissões do guia. Toque em um curso para ver a página dele

@@ -108,7 +108,7 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
 
         <p className="text-foreground leading-relaxed">{profissao.descricao}</p>
 
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-xl border border-border bg-card shadow-xs p-5">
           <p className="text-sm text-muted-foreground mb-1">
             {salarioEhCaged(profissao.salario.fonte)
               ? 'Salário de contratação com carteira assinada'
@@ -133,7 +133,7 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
         </div>
 
         {/* Destaque para cursos na região e formas de ingresso */}
-        <div className="rounded-xl border border-border/70 bg-card shadow-xs p-4 space-y-3">
+        <div className="rounded-xl border border-border bg-card shadow-xs p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
               <School className="h-4 w-4 text-secondary" /> Onde estudar na região
@@ -227,58 +227,64 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
           )}
         </div>
 
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2">
-            <Wrench className="h-4 w-4" /> Atividades típicas
-          </h2>
-          <ul className="space-y-1.5">
-            {profissao.atividades.map((a) => (
-              <li key={a} className="text-sm text-muted-foreground flex items-start gap-2">
-                <span className="text-primary">-</span>
-                {a}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <div className="rounded-xl border border-border bg-card shadow-xs p-5 space-y-5">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2.5">
+              <Wrench className="h-4 w-4 text-primary" /> Atividades típicas
+            </h2>
+            <ul className="space-y-1.5">
+              {profissao.atividades.map((a) => (
+                <li key={a} className="text-sm text-muted-foreground flex items-start gap-2 leading-relaxed">
+                  <span className="text-primary font-bold">·</span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2">
-            <Sparkles className="h-4 w-4" /> Habilidades
-          </h2>
-          <div className="flex flex-wrap gap-1.5">
-            {profissao.habilidades.map((h) => (
-              <span key={h} className="px-2.5 py-1 rounded-full text-xs bg-muted text-muted-foreground">
-                {h}
-              </span>
-            ))}
+          <div className="pt-4 border-t border-border/60">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2.5">
+              <Sparkles className="h-4 w-4 text-primary" /> Habilidades
+            </h2>
+            <div className="flex flex-wrap gap-1.5">
+              {profissao.habilidades.map((h) => (
+                <span key={h} className="px-2.5 py-1 rounded-full text-xs font-medium bg-muted text-foreground/80">
+                  {h}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-border/60 flex items-center gap-2 text-sm text-muted-foreground">
+            <GraduationCap className="h-4 w-4 text-primary shrink-0" />
+            <span>
+              <strong className="font-medium text-foreground">{FORMACAO_LABELS[profissao.formacao_requerida]}</strong>
+              {profissao.regulamentada && profissao.conselho && (
+                <span> · registro no {profissao.conselho}</span>
+              )}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <GraduationCap className="h-4 w-4" />
-          {FORMACAO_LABELS[profissao.formacao_requerida]}
-          {profissao.regulamentada && profissao.conselho && (
-            <span>· registro no {profissao.conselho}</span>
-          )}
-        </div>
-
         {parecidas.length > 0 && (
-          <div>
-            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-1">
-              <Shuffle className="h-4 w-4" /> Profissões parecidas
-            </h2>
-            <p className="text-xs text-muted-foreground mb-2">
-              Pela área e pelo código RIASEC em comum.
-            </p>
-            <ul className="grid gap-2 sm:grid-cols-2">
+          <div className="rounded-xl border border-border bg-card shadow-xs p-5 space-y-3">
+            <div>
+              <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <Shuffle className="h-4 w-4 text-primary" /> Profissões parecidas
+              </h2>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Pela área e pelo código RIASEC em comum.
+              </p>
+            </div>
+            <ul className="grid gap-2.5 sm:grid-cols-2">
               {parecidas.map(({ profissao: p, motivo }) => (
                 <li key={p.slug}>
                   <Link
                     href={`/profissoes/${p.slug}`}
-                    className="flex h-full items-center gap-3 rounded-xl border border-border p-3 hover:bg-muted transition-colors"
+                    className="flex h-full items-center gap-3 rounded-xl border border-border bg-background/50 p-3.5 hover:bg-muted/70 hover:border-primary/40 transition-colors"
                   >
                     <span
-                      className="shrink-0 px-2 py-0.5 rounded-full text-xs font-bold text-white"
+                      className="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold text-white"
                       style={{ backgroundColor: RIASEC_INFO[p.riasec_primary].cor }}
                       title={`Perfil RIASEC: ${p.riasec_code}`}
                     >
@@ -296,9 +302,9 @@ export default async function ProfissaoDetalhePage({ params }: { params: Params 
           </div>
         )}
 
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2">
-            <FileText className="h-4 w-4" /> Fontes
+        <div className="rounded-xl border border-border bg-card shadow-xs p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground mb-2.5">
+            <FileText className="h-4 w-4 text-primary" /> Fontes
           </h2>
           <ul className="space-y-1.5">
             {profissao.fontes.map((f) => (

@@ -268,6 +268,7 @@ function IlustracaoCaminhos() {
         {/* Anel externo da bússola */}
         <circle cx={cx} cy={cy} r={155} fill="white" fillOpacity="0.6" stroke="url(#bussola-anel)" strokeWidth="1.5" />
         <g className="compass-spin">
+          <circle cx={cx} cy={cy} r={155} fill="none" />
           <circle cx={cx} cy={cy} r={142} fill="none" stroke="var(--border)" strokeWidth="1" strokeDasharray="3 5" />
           {/* Marcações de grau */}
           {ticks.map((t, idx) => (
@@ -278,8 +279,8 @@ function IlustracaoCaminhos() {
               x2={t.x2}
               y2={t.y2}
               stroke={t.major ? 'var(--primary)' : 'var(--border)'}
-              strokeOpacity={t.major ? 0.55 : 0.9}
-              strokeWidth={t.major ? 1.75 : 1}
+              strokeOpacity={t.major ? 0.65 : 0.9}
+              strokeWidth={t.major ? 2 : 1}
               strokeLinecap="round"
             />
           ))}
@@ -326,6 +327,7 @@ function IlustracaoCaminhos() {
 
         {/* Agulha da bússola com movimento suave no centro */}
         <g className="compass-needle">
+          <circle cx={cx} cy={cy} r={38} fill="none" />
           <g transform={`translate(${cx}, ${cy})`}>
             <polygon points="0,-36 8,0 -8,0" fill="url(#agulha-norte)" />
             <polygon points="0,36 8,0 -8,0" fill="#CBD5E1" />

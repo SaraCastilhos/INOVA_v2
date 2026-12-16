@@ -136,21 +136,21 @@
 }
 
 .compass-spin {
-  transform-box: view-box;
-  transform-origin: 210px 190px;
-  animation: compassSpin 48s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compassSpin 26s linear infinite;
 }
 
 .compass-needle {
-  transform-box: view-box;
-  transform-origin: 210px 190px;
-  animation: compassNeedle 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compassNeedle 4.5s ease-in-out infinite;
 }
 
 .compass-pulse {
-  transform-box: view-box;
-  transform-origin: 210px 190px;
-  animation: compassPulse 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compassPulse 3.5s ease-in-out infinite;
 }
 
 @keyframes fadeIn {
@@ -184,10 +184,10 @@
 
 @keyframes compassNeedle {
   0%, 100% {
-    transform: rotate(28deg);
+    transform: rotate(-18deg);
   }
   50% {
-    transform: rotate(46deg);
+    transform: rotate(24deg);
   }
 }
 
