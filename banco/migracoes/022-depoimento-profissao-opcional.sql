@@ -6,8 +6,8 @@
 --
 -- Se o usuário já tiver profissão da CBO preenchida no perfil, ela continua
 -- sendo copiada automaticamente para o depoimento (mantendo o vínculo com
--- o guia). Se não tiver, a publicação não trava mais: aceita o texto livre
--- informado no envio ou usa 'Experiência profissional' como padrão.
+-- o guia). Se não tiver, a publicação não trava mais: grava
+-- 'Experiência profissional' como padrão fixo (sem texto livre do cliente).
 
 create or replace function public.set_experience_profession()
 returns trigger language plpgsql security definer set search_path = public
@@ -38,10 +38,7 @@ begin
     new.profession_cbo := v_cbo;
     new.profession_status := v_status;
   else
-    new.profession := coalesce(
-      nullif(left(btrim(new.profession), 120), ''),
-      'Experiência profissional'
-    );
+    new.profession := 'Experiência profissional';
     new.profession_cbo := null;
     new.profession_status := null;
   end if;

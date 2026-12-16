@@ -878,10 +878,7 @@ begin
     new.profession_cbo := v_cbo;
     new.profession_status := v_status;
   else
-    new.profession := coalesce(
-      nullif(left(btrim(new.profession), 120), ''),
-      'Experiência profissional'
-    );
+    new.profession := 'Experiência profissional';
     new.profession_cbo := null;
     new.profession_status := null;
   end if;
