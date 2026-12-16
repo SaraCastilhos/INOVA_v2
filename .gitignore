@@ -1,0 +1,21 @@
+# Dependências e build (gerados pelo npm / Next.js)
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Variáveis de ambiente (chaves do Supabase) — nunca versionar
+.env*
+
+# Vercel CLI (criada se usar `vercel link`; guarda IDs do projeto)
+.vercel/
+
+# Anotações da pesquisa (TCC) — mantidas só localmente
+pesquisa/
+
+# Arquivos brutos baixados (ex.: Estrutura CBO do MTE) — o resultado gerado é que vai para o git
+*.zip
+*.ZIP
+
+# Gerado pelo `next dev` (instruções para agentes de IA)
+AGENTS.md
